@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#12305B">
+  <title>CidadeSensor | ITEC Scholars – Desafio 3</title>
+  <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Leaflet (mapa) via CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Cabeçalho ===== -->
+  <header class="topo">
+    <!-- Logo ITEC Scholars: as imagens PNG brancas funcionam como "máscara"
+         e a cor vem das variáveis CSS --cor-logo-itec e --cor-logo-scholars -->
+    <div class="logo" role="img" aria-label="ITEC Scholars">
+      <svg class="logo-itec" viewBox="0 0 870 278">
+        <defs>
+          <mask id="mascaraItec"><image href="assets/logo-itec.png" width="870" height="278"/></mask>
+        </defs>
+        <rect width="870" height="278" mask="url(#mascaraItec)"/>
+      </svg>
+      <svg class="logo-scholars" viewBox="0 0 767 187">
+        <defs>
+          <mask id="mascaraScholars"><image href="assets/logo-scholars.png" width="767" height="187"/></mask>
+        </defs>
+        <rect width="767" height="187" mask="url(#mascaraScholars)"/>
+      </svg>
+    </div>
+    <div class="titulo">
+      <h1>CidadeSensor</h1>
+      <span>Desafio 3</span>
+    </div>
+    <div class="pontos" id="pontosTopo">0 pts</div>
+  </header>
+
+  <!-- ===== Painel "SimCity" do bairro ===== -->
+  <section class="painel-cidade">
+    <div class="painel-linha">
+      <strong>Saúde do bairro</strong>
+      <span id="indiceGeral">--</span>
+    </div>
+    <div class="barra"><div class="barra-preenchimento" id="barraGeral"></div></div>
+    <!-- As mini-barras são geradas pelo JS a partir de INDICADORES (js/dados.js) -->
+    <div class="indicadores" id="indicadores"></div>
+    <p class="noticia" id="noticia">Carregando notícias da cidade...</p>
+  </section>
+
+  <!-- ===== Telas ===== -->
+  <main>
+    <!-- Mapa -->
+    <section class="tela ativa" id="tela-mapa">
+      <div id="mapa"></div>
+      <button class="btn-flutuante" id="btnCentralizar">◎</button>
+    </section>
+
+    <!-- Lista -->
+    <section class="tela" id="tela-lista">
+      <div class="filtros">
+        <select id="filtroCategoria">
+          <option value="todas">Todas as categorias</option>
+        </select>
+      </div>
+      <p class="raio-info">Mostrando problemas em até 5 km de você</p>
+      <ul class="lista" id="listaCheckins"></ul>
+    </section>
+
+    <!-- Perfil -->
+    <section class="tela" id="tela-perfil">
+      <div class="cartao perfil-topo">
+        <img src="assets/app-icon.svg" class="avatar">
+        <div>
+          <input id="nomeUsuario" class="nome-usuario" value="Sensor anônimo">
+          <div class="nivel" id="nivelUsuario">Morador</div>
+        </div>
+      </div>
+      <div class="cartao">
+        <div class="painel-linha"><strong>Progresso</strong><span id="pontosPerfil">0 pts</span></div>
+        <div class="barra"><div class="barra-preenchimento" id="barraNivel"></div></div>
+        <small id="proximoNivel"></small>
+      </div>
+      <div class="cartao estatisticas">
+        <div><b id="statCheckins">0</b><span>check-ins</span></div>
+        <div><b id="statFotos">0</b><span>com foto</span></div>
+        <div><b id="statConfirmacoes">0</b><span>confirmações</span></div>
+      </div>
+      <h3 class="subtitulo">Conquistas</h3>
+      <div class="conquistas" id="listaConquistas"></div>
+
+      <h3 class="subtitulo">🎨 Cores da logo</h3>
+      <div class="cartao cores-logo">
+        <label>ITEC <input type="color" id="corItec" value="#FFFFFF"></label>
+        <label>Scholars <input type="color" id="corScholars" value="#FFFFFF"></label>
+        <button type="button" id="btnRestaurarCores">Restaurar</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Modal de novo check-in ===== -->
+  <div class="modal" id="modalCheckin">
+    <div class="modal-conteudo">
+      <div class="modal-topo">
+        <h2>Novo check-in</h2>
+        <button class="fechar" id="btnFecharModal">✕</button>
+      </div>
+
+      <form id="formCheckin">
+        <label>O que você encontrou?</label>
+        <select id="campoCategoria"></select>
+
+        <!-- Campo extra das medições (temperatura, nível da água...) -->
+        <div id="areaMedicao"></div>
+
+        <label>Gravidade</label>
+        <div class="gravidade">
+          <label><input type="radio" name="gravidade" value="1"> Baixa</label>
+          <label><input type="radio" name="gravidade" value="2" checked> Média</label>
+          <label><input type="radio" name="gravidade" value="3"> Alta</label>
+        </div>
+
+        <label>Descrição</label>
+        <textarea id="campoDescricao" rows="3" placeholder="Ex.: bueiro entupido com garrafas na esquina da escola"></textarea>
+
+        <label>Foto</label>
+        <input type="file" id="campoFoto" accept="image/*" capture="environment">
+        <img id="previewFoto" class="preview-foto" hidden>
+
+        <p class="local-info">📍 <span id="localInfo">Usando sua localização atual</span></p>
+
+        <button type="submit" class="btn-principal">Enviar check-in</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Navegação inferior ===== -->
+  <nav class="nav-inferior">
+    <button class="nav-btn ativo" data-tela="tela-mapa">🗺️<span>Mapa</span></button>
+    <button class="nav-btn" data-tela="tela-lista">📋<span>Lista</span></button>
+    <button class="nav-btn nav-novo" id="btnNovo">＋</button>
+    <button class="nav-btn" data-tela="tela-perfil">👤<span>Perfil</span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

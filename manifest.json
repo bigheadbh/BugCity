@@ -1,0 +1,12 @@
+{
+  "name": "CidadeSensor – ITEC Scholars",
+  "short_name": "CidadeSensor",
+  "description": "Seja um sensor da sua cidade: reporte lixo, focos de dengue, cortes de árvores e ilhas de calor.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F2F5F9",
+  "theme_color": "#12305B",
+  "icons": [
+    { "src": "assets/app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
