@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#12305B">
-  <title>CidadeSensor | ITEC Scholars – Desafio 3</title>
-  <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F172A">
+  <title>BugCity | ITEC Scholars – Desafio 3</title>
+  <link rel="icon" href="assets/bugcity-icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app-icon-192.png">
   <link rel="manifest" href="manifest.json">
 
   <!-- Leaflet (mapa) via CDN -->
@@ -15,6 +16,26 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <!-- ===== Tela de abertura ===== -->
+  <div class="abertura" id="abertura">
+    <img src="assets/bugcity-logo.svg" class="abertura-logo" alt="BugCity">
+    <p class="abertura-frase">&gt; encontre os bugs da cidade<span class="cursor">_</span></p>
+    <p class="abertura-carregando">carregando sensores... [<span class="barra-terminal"></span>]</p>
+    <div class="abertura-assinatura">
+      <span>um projeto</span>
+      <div class="logo" role="img" aria-label="ITEC Scholars">
+        <svg class="logo-itec" viewBox="0 0 870 278">
+          <defs><mask id="mascaraItecAbertura"><image href="assets/logo-itec.png" width="870" height="278"/></mask></defs>
+          <rect width="870" height="278" mask="url(#mascaraItecAbertura)"/>
+        </svg>
+        <svg class="logo-scholars" viewBox="0 0 767 187">
+          <defs><mask id="mascaraScholarsAbertura"><image href="assets/logo-scholars.png" width="767" height="187"/></mask></defs>
+          <rect width="767" height="187" mask="url(#mascaraScholarsAbertura)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== Cabeçalho ===== -->
   <header class="topo">
@@ -34,23 +55,20 @@
         <rect width="767" height="187" mask="url(#mascaraScholars)"/>
       </svg>
     </div>
-    <div class="titulo">
-      <h1>CidadeSensor</h1>
-      <span>Desafio 3</span>
-    </div>
-    <div class="pontos" id="pontosTopo">0 pts</div>
+    <img src="assets/bugcity-logo.svg" class="logo-app" alt="BugCity">
+    <div class="pontos" id="pontosTopo">0 XP</div>
   </header>
 
   <!-- ===== Painel "SimCity" do bairro ===== -->
   <section class="painel-cidade">
     <div class="painel-linha">
-      <strong>Saúde do bairro</strong>
+      <strong>HP do bairro</strong>
       <span id="indiceGeral">--</span>
     </div>
     <div class="barra"><div class="barra-preenchimento" id="barraGeral"></div></div>
     <!-- As mini-barras são geradas pelo JS a partir de INDICADORES (js/dados.js) -->
     <div class="indicadores" id="indicadores"></div>
-    <p class="noticia" id="noticia">Carregando notícias da cidade...</p>
+    <p class="noticia" id="noticia">&gt; carregando log da cidade...</p>
   </section>
 
   <!-- ===== Telas ===== -->
@@ -75,14 +93,14 @@
     <!-- Perfil -->
     <section class="tela" id="tela-perfil">
       <div class="cartao perfil-topo">
-        <img src="assets/app-icon.svg" class="avatar">
+        <img src="assets/bugcity-icone.svg" class="avatar">
         <div>
           <input id="nomeUsuario" class="nome-usuario" value="Sensor anônimo">
-          <div class="nivel" id="nivelUsuario">Morador</div>
+          <div class="nivel" id="nivelUsuario">Noob do Bairro</div>
         </div>
       </div>
       <div class="cartao">
-        <div class="painel-linha"><strong>Progresso</strong><span id="pontosPerfil">0 pts</span></div>
+        <div class="painel-linha"><strong>Progresso</strong><span id="pontosPerfil">0 XP</span></div>
         <div class="barra"><div class="barra-preenchimento" id="barraNivel"></div></div>
         <small id="proximoNivel"></small>
       </div>
@@ -134,7 +152,7 @@
 
         <p class="local-info">📍 <span id="localInfo">Usando sua localização atual</span></p>
 
-        <button type="submit" class="btn-principal">Enviar check-in</button>
+        <button type="submit" class="btn-principal">Enviar check-in 🚀</button>
       </form>
     </div>
   </div>

@@ -1,5 +1,5 @@
 /* =========================================================
-   CidadeSensor – dados fixos do jogo
+   BugCity – dados fixos do jogo
    ITEC Scholars · Desafio 3
 
    Quer criar um indicador ou uma categoria nova?
@@ -102,11 +102,11 @@ const CATEGORIAS = [
 
 // Níveis do jogador (pontos mínimos para alcançar cada um)
 const NIVEIS = [
-  { nome: 'Morador',            min: 0 },
-  { nome: 'Sensor Iniciante',   min: 30 },
-  { nome: 'Sensor Ativo',       min: 100 },
-  { nome: 'Guardião do Bairro', min: 250 },
-  { nome: 'Prefeito Sensor',    min: 500 }
+  { nome: 'Noob do Bairro',       min: 0 },
+  { nome: 'Bug Hunter',           min: 30 },
+  { nome: 'Debugger Urbano',      min: 100 },
+  { nome: 'Dev Sênior da Cidade', min: 250 },
+  { nome: 'sudo Prefeito',        min: 500 }
 ];
 
 // Soma quantos check-ins o usuário fez em um grupo
@@ -118,35 +118,35 @@ function contarGrupo(u, grupo) {
 
 // Conquistas (badges). "teste" recebe o objeto do usuário.
 const CONQUISTAS = [
-  { id: 'primeiro',   nome: 'Primeiro check-in', emoji: '📍', descricao: 'Faça seu primeiro check-in',
+  { id: 'primeiro',   nome: 'Hello, World!',     emoji: '👋', descricao: 'Faça seu primeiro check-in',
     teste: u => u.checkins >= 1 },
-  { id: 'fotografo',  nome: 'Fotógrafo urbano',  emoji: '📸', descricao: 'Envie 5 check-ins com foto',
+  { id: 'fotografo',  nome: 'Screenshot Master', emoji: '📸', descricao: 'Envie 5 check-ins com foto',
     teste: u => u.fotos >= 5 },
-  { id: 'dengue',     nome: 'Caça-dengue',       emoji: '🦟', descricao: '3 check-ins de água parada, bueiro ou lote',
+  { id: 'dengue',     nome: 'Antivírus da Dengue', emoji: '🦟', descricao: '3 check-ins de água parada, bueiro ou lote',
     teste: u => (u.porCategoria.agua || 0) + (u.porCategoria.bueiro || 0) + (u.porCategoria.lote || 0) >= 3 },
-  { id: 'verde',      nome: 'Guardião verde',    emoji: '🌳', descricao: '2 check-ins sobre árvores ou ilhas de calor',
+  { id: 'verde',      nome: 'Druida Urbano',     emoji: '🌳', descricao: '2 check-ins sobre árvores ou ilhas de calor',
     teste: u => (u.porCategoria.arvore || 0) + (u.porCategoria.semsombra || 0) >= 2 },
-  { id: 'chuva',      nome: 'Vigia da chuva',    emoji: '🌊', descricao: '3 check-ins de chuva e alagamento',
+  { id: 'chuva',      nome: 'Modo Submarino',    emoji: '🌊', descricao: '3 check-ins de chuva e alagamento',
     teste: u => contarGrupo(u, 'chuva') >= 3 },
-  { id: 'resiliencia', nome: 'Agente da resiliência', emoji: '🌱', descricao: '3 check-ins de coisas boas',
+  { id: 'resiliencia', nome: 'Patch de Resiliência', emoji: '🩹', descricao: '3 check-ins de coisas boas',
     teste: u => contarGrupo(u, 'positivo') >= 3 },
-  { id: 'cientista',  nome: 'Cientista cidadão', emoji: '🔬', descricao: 'Faça 5 medições',
+  { id: 'cientista',  nome: 'Data Scientist',    emoji: '🔬', descricao: 'Faça 5 medições',
     teste: u => contarGrupo(u, 'medicao') >= 5 },
-  { id: 'colaborador', nome: 'Colaborador',      emoji: '🤝', descricao: 'Confirme 10 check-ins de outras pessoas',
+  { id: 'colaborador', nome: 'Code Reviewer',    emoji: '🤝', descricao: 'Confirme 10 check-ins de outras pessoas',
     teste: u => u.confirmacoes >= 10 }
 ];
 
-// Mensagens de "jornal da cidade" (estilo SimCity) para o pior indicador
+// Mensagens do "log da cidade" (estilo SimCity) para o pior indicador
 const NOTICIAS = {
-  limpeza:  '📰 Moradores reclamam do lixo acumulado nas calçadas!',
-  dengue:   '📰 Agentes de saúde alertam: risco de surto de dengue no bairro!',
-  calor:    '📰 Onda de calor: faltam sombras e as ruas estão escaldantes!',
-  verde:    '📰 Ambientalistas denunciam perda de árvores na região!',
-  drenagem: '📰 Bueiros entupidos: próxima chuva forte pode alagar o bairro!',
-  encostas: '📰 Defesa Civil monitora encostas com sinais de risco!',
-  ar:       '📰 Fumaça e poeira pioram a qualidade do ar no bairro!',
-  hidrica:  '📰 Torneiras secas: moradores enfrentam falta d’água!',
-  ok:       '📰 Bairro tranquilo hoje. Continue de olho, sensor!'
+  limpeza:  '> Moradores reclamam do lixo acumulado nas calçadas!',
+  dengue:   '> Agentes de saúde alertam: risco de surto de dengue no bairro!',
+  calor:    '> Onda de calor: faltam sombras e as ruas estão escaldantes!',
+  verde:    '> Ambientalistas denunciam perda de árvores na região!',
+  drenagem: '> Bueiros entupidos: próxima chuva forte pode alagar o bairro!',
+  encostas: '> Defesa Civil monitora encostas com sinais de risco!',
+  ar:       '> Fumaça e poeira pioram a qualidade do ar no bairro!',
+  hidrica:  '> Torneiras secas: moradores enfrentam falta d’água!',
+  ok:       '> Bairro tranquilo hoje. Continue de olho, sensor!'
 };
 
 // Check-ins de exemplo. As posições são DESLOCAMENTOS (em graus)

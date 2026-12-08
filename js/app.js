@@ -1,5 +1,5 @@
 /* =========================================================
-   CidadeSensor – lógica do aplicativo
+   BugCity – lógica do aplicativo
    ITEC Scholars · Desafio 3
 
    Os dados ficam salvos no localStorage do navegador.
@@ -7,8 +7,8 @@
    os próprios check-ins e os exemplos gerados.
    ========================================================= */
 
-const STORAGE_CHECKINS = 'cidadesensor_checkins';
-const STORAGE_USUARIO = 'cidadesensor_usuario';
+const STORAGE_CHECKINS = 'bugcity_checkins';
+const STORAGE_USUARIO = 'bugcity_usuario';
 const RAIO_KM = 5;
 const POSICAO_PADRAO = { lat: -15.7939, lng: -47.8828 }; // Brasília
 
@@ -20,7 +20,7 @@ let checkins = [];
 let usuario = null;
 let fotoBase64 = null;
 
-const STORAGE_TEMA = 'cidadesensor_tema';
+const STORAGE_TEMA = 'bugcity_tema';
 const TEMA_PADRAO = { itec: '#FFFFFF', scholars: '#FFFFFF' };
 
 /* ---------- Armazenamento ---------- */
@@ -250,7 +250,7 @@ function confirmarCheckin(id) {
   renderLista();
   renderMapa();
   atualizarPerfil();
-  mostrarToast('Obrigado por confirmar! +2 pts');
+  mostrarToast('Bug confirmado! +2 XP');
 }
 
 /* ---------- Índice "SimCity" do bairro ---------- */
@@ -313,12 +313,12 @@ function atualizarPerfil() {
   const proximo = NIVEIS[idx + 1];
   const pct = (usuario.pontos - atual.min) / (proximo.min - atual.min) * 100;
 
-  document.getElementById('pontosTopo').textContent = usuario.pontos + ' pts';
-  document.getElementById('pontosPerfil').textContent = usuario.pontos + ' pts';
+  document.getElementById('pontosTopo').textContent = usuario.pontos + ' XP';
+  document.getElementById('pontosPerfil').textContent = usuario.pontos + ' XP';
   document.getElementById('nivelUsuario').textContent = atual.nome;
   document.getElementById('barraNivel').style.width = pct + '%';
   document.getElementById('proximoNivel').textContent =
-    `Faltam ${proximo.min - usuario.pontos} pts para ${proximo.nome}`;
+    `Faltam ${proximo.min - usuario.pontos} XP para ${proximo.nome}`;
   document.getElementById('nomeUsuario').value = usuario.nome;
 
   document.getElementById('statCheckins').textContent = usuario.checkins;
@@ -340,7 +340,7 @@ function verificarConquistas() {
   CONQUISTAS.forEach(c => {
     if (!usuario.conquistas.includes(c.id) && c.teste(usuario)) {
       usuario.conquistas.push(c.id);
-      setTimeout(() => mostrarToast(`🏆 Conquista desbloqueada: ${c.nome}!`), 2600);
+      setTimeout(() => mostrarToast(`🏆 Achievement unlocked: ${c.nome}!`), 2600);
     }
   });
 }
@@ -420,7 +420,7 @@ function enviarCheckin(evento) {
   renderMapa();
   renderLista();
   atualizarPerfil();
-  mostrarToast(`Check-in enviado! +${ganhos} pts`);
+  mostrarToast(`Check-in enviado! +${ganhos} XP`);
 }
 
 /* ---------- Exemplos iniciais ---------- */
@@ -521,6 +521,7 @@ async function iniciar() {
   montarIndicadores();
   registrarEventos();
   iniciarMapa(POSICAO_PADRAO);
+  setTimeout(() => document.getElementById('abertura').classList.add('sumir'), 1400);
 
   posicaoAtual = await obterPosicao();
   const centro = posicaoUsada();
