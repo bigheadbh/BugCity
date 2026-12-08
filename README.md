@@ -1,4 +1,4 @@
-# 🏙️ CidadeSensor — ITEC Scholars · Desafio 3
+# 🏙️ BugCity — ITEC Scholars · Desafio 3
 
 > **Seja um sensor da sua cidade.** Faça check-ins de problemas urbanos ligados aos extremos climáticos e ajude a manter o seu bairro saudável, como em um jogo de SimCity, mas na vida real.
 
