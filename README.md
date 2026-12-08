@@ -1,11 +1,11 @@
 # 🏙️ BugCity — ITEC Scholars · Desafio 3
 
-> **Seja um sensor da sua cidade.** Faça check-ins de problemas urbanos ligados aos extremos climáticos e ajude a manter o seu bairro saudável, como em um jogo de SimCity, mas na vida real.
+> **Seja um sensor da sua cidade.** Faça check-ins de problemas urbanos ligados aos extremos climáticos e ajude a manter o seu bairro saudável.
 
 
 ## 🎯 Sobre o projeto
 
-O **CidadeSensor** é um aplicativo web (feito para celular) em que cada estudante atua como um **sensor humano** da cidade. Usando o GPS, você registra o que está perto de você. São **mais de 40 tipos de check-in** em 10 grupos:
+O **CidadeSensor** é um aplicativo web (feito para celular) em que cada estudante atua como um **sensor humano** da cidade. Usando o GPS, você registra o que está por perto. São **mais de 40 tipos de check-in** em 10 grupos:
 
 | Grupo | Exemplos |
 |---|---|
